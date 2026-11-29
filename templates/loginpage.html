@@ -141,8 +141,12 @@ body{
     <h1>TravelX</h1>
 
     <p>Welcome Back Traveler ✈️</p>
-
-    <form action="\login" method="POST">
+{% if error %}
+<p style="color:#ffcccc; margin-bottom:15px;">
+    {{ error }}
+</p>
+{% endif %}
+    <form action="/login" method="POST">
 
         <div class="input-box">
             <i class="fa-solid fa-envelope"></i>
@@ -169,7 +173,7 @@ body{
 
         <div class="register">
             Don't have an account?
-            <a href="#">Register Now</a>
+            <a href="/">Register Now</a>
         </div>
 
     </form>
