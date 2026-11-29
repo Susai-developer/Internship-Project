@@ -1,6 +1,5 @@
-```python
 from flask import Flask, render_template, request, redirect, url_for
-import mysql.connector
+import psycopg2
 import os
 from werkzeug.security import generate_password_hash, check_password_hash
 
@@ -8,18 +7,20 @@ app = Flask(__name__)
 
 
 # =====================================
-# DATABASE CONNECTION
+# DATABASE CONNECTION - SUPABASE
 # =====================================
 
 def get_connection():
 
-    connection = mysql.connector.connect(
-        host=os.environ.get("DB_HOST"),
-        user=os.environ.get("DB_USER"),
-        password=os.environ.get("DB_PASSWORD"),
-        database=os.environ.get("DB_NAME"),
-        port=int(os.environ.get("DB_PORT", 3306)),
-        connection_timeout=15
+    database_url = os.environ.get("DATABASE_URL")
+
+    if not database_url:
+        raise ValueError("DATABASE_URL is not configured")
+
+    connection = psycopg2.connect(
+        database_url,
+        sslmode="require",
+        connect_timeout=15
     )
 
     return connection
@@ -59,24 +60,25 @@ def form():
         fullname = request.form['fullname']
         username = request.form['username']
         useremail = request.form['useremail']
-        dob = request.form['dob']
-        country = request.form['country']
+        dob = request.form.get('dob') or None
+        country = request.form.get('country') or None
         password = request.form['password']
         confirm_password = request.form['confirm_password']
 
+        # Check passwords
         if password != confirm_password:
             return "Passwords do not match", 400
 
-        # Hash password before saving
+        # Encrypt password
         hashed_password = generate_password_hash(password)
 
         connection = get_connection()
         cursor = connection.cursor()
 
         query = """
-        INSERT INTO signup
-        (fullname, username, useremail, dob, country, password, confirm_password)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
+            INSERT INTO public.signup
+            (fullname, username, useremail, dob, country, password)
+            VALUES (%s, %s, %s, %s, %s, %s)
         """
 
         values = (
@@ -85,7 +87,6 @@ def form():
             useremail,
             dob,
             country,
-            hashed_password,
             hashed_password
         )
 
@@ -98,6 +99,9 @@ def form():
 
         app.logger.exception("Registration failed")
 
+        if connection:
+            connection.rollback()
+
         return "Registration failed. Please check server logs.", 500
 
     finally:
@@ -105,7 +109,7 @@ def form():
         if cursor:
             cursor.close()
 
-        if connection and connection.is_connected():
+        if connection:
             connection.close()
 
 
@@ -127,11 +131,12 @@ def login():
             password = request.form['password']
 
             connection = get_connection()
-            cursor = connection.cursor(dictionary=True)
+            cursor = connection.cursor()
 
             query = """
-            SELECT * FROM signup
-            WHERE useremail = %s
+                SELECT password
+                FROM public.signup
+                WHERE useremail = %s
             """
 
             cursor.execute(query, (useremail,))
@@ -139,16 +144,16 @@ def login():
 
             if user:
 
-                stored_password = user['password']
+                stored_password = user[0]
 
-                # Verify hashed password
+                # Check encrypted password
                 if check_password_hash(stored_password, password):
-
                     return redirect(url_for('index'))
 
-            error_message = "Invalid Email or Password"
-
-            return render_template('login.html', error=error_message)
+            return render_template(
+                'login.html',
+                error="Invalid Email or Password"
+            )
 
         except Exception:
 
@@ -161,7 +166,7 @@ def login():
             if cursor:
                 cursor.close()
 
-            if connection and connection.is_connected():
+            if connection:
                 connection.close()
 
     return render_template('login.html')
@@ -188,31 +193,30 @@ def registor1():
 
     try:
 
-        FromPlace = request.form['FromPlace']
-        ToPlace = request.form['ToPlace']
-        start_date = request.form['start_date']
-        End = request.form['End']
+        from_place = request.form['FromPlace']
+        to_place = request.form['ToPlace']
+        start_date = request.form['start_date'] or None
+        end_date = request.form['End'] or None
         guest = request.form['guest']
 
         connection = get_connection()
         cursor = connection.cursor()
 
-        insert_query = """
-        INSERT INTO travel_list
-        (FromPlace, ToPlace, start_date, End, guest)
-        VALUES (%s, %s, %s, %s, %s)
+        query = """
+            INSERT INTO public.travel_list
+            (fromplace, toplace, start_date, end_date, guest)
+            VALUES (%s, %s, %s, %s, %s)
         """
 
         values = (
-            FromPlace,
-            ToPlace,
+            from_place,
+            to_place,
             start_date,
-            End,
+            end_date,
             guest
         )
 
-        cursor.execute(insert_query, values)
-
+        cursor.execute(query, values)
         connection.commit()
 
         return render_template('registorpage.html')
@@ -221,14 +225,17 @@ def registor1():
 
         app.logger.exception("Travel registration failed")
 
-        return "Travel registration failed", 500
+        if connection:
+            connection.rollback()
+
+        return "Travel registration failed. Please check server logs.", 500
 
     finally:
 
         if cursor:
             cursor.close()
 
-        if connection and connection.is_connected():
+        if connection:
             connection.close()
 
 
@@ -269,31 +276,30 @@ def registor2():
         your_email = request.form['your_email']
         phone = request.form['phone']
         place = request.form['place']
-        start_date = request.form['start_date']
+        start_date = request.form['start_date'] or None
         person = request.form['person']
-        Special_Request = request.form.get('Special_Request', '')
+        special_request = request.form.get('Special_Request', '')
 
         connection = get_connection()
         cursor = connection.cursor()
 
-        insert_query1 = """
-        INSERT INTO book_list
-        (name, your_email, phone, place, start_date, person, Special_Request)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        query = """
+            INSERT INTO public.book_list
+            (name, your_email, phone, place, start_date, person, special_request)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
         """
 
-        values1 = (
+        values = (
             name,
             your_email,
             phone,
             place,
             start_date,
             person,
-            Special_Request
+            special_request
         )
 
-        cursor.execute(insert_query1, values1)
-
+        cursor.execute(query, values)
         connection.commit()
 
         return render_template('bookingpage.html')
@@ -302,6 +308,9 @@ def registor2():
 
         app.logger.exception("Booking failed")
 
+        if connection:
+            connection.rollback()
+
         return "Booking failed. Please check server logs.", 500
 
     finally:
@@ -309,7 +318,7 @@ def registor2():
         if cursor:
             cursor.close()
 
-        if connection and connection.is_connected():
+        if connection:
             connection.close()
 
 
@@ -327,6 +336,4 @@ def book_suscess():
 # =====================================
 
 if __name__ == '__main__':
-
     app.run(debug=True)
-```
