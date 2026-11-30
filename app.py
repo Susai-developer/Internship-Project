@@ -169,7 +169,7 @@ def login():
             if connection:
                 connection.close()
 
-    return render_template('login.html')
+    return render_template('loginpage.html')
 
 
 # =====================================
