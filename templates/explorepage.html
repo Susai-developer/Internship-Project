@@ -8,302 +8,604 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background:#0f172a;
-    color:white;
+html {
+    scroll-behavior: smooth;
 }
 
-/* SECTION */
-
-.explore{
-    width:100%;
-    padding:80px 8%;
+body {
+    background: #0f172a;
+    color: white;
+    width: 100%;
+    overflow-x: hidden;
 }
 
-.title{
-    text-align:center;
-    margin-bottom:60px;
+/* ================= NAVBAR ================= */
+
+nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
-.title h1{
-    font-size:55px;
-    margin-bottom:15px;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
 }
 
-.title p{
-    color:#cbd5e1;
-    font-size:18px;
+.logo img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
 }
 
-/* CARDS */
-
-.container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:35px;
+.logo h1 {
+    font-size: 32px;
 }
 
-.card{
-    background:#1e293b;
-    border-radius:25px;
-    overflow:hidden;
-    transition:0.5s;
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
 }
 
-.card:hover{
-    transform:translateY(-10px);
+nav ul li {
+    position: relative;
 }
 
-.card img{
-    width:100%;
-    height:240px;
-    object-fit:cover;
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    transition: 0.4s;
 }
 
-.content{
-    padding:25px;
-}
-
-.content h2{
-    font-size:30px;
-    margin-bottom:15px;
-}
-
-.content p{
-    color:#cbd5e1;
-    line-height:1.8;
-    margin-bottom:20px;
-}
-
-button{
-    padding:12px 28px;
-    border:none;
-    border-radius:40px;
-    background:#00f2fe;
-    color:black;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.4s;
-}
-
-button:hover{
-    transform:scale(1.1);
-}
-
-/* POPUP */
-
-.popup{
-    width:100%;
-    height:100vh;
-    background:rgba(0,0,0,0.7);
-    position:fixed;
-    top:0;
-    left:0;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:1000;
-}
-
-.popup-content{
-    width:90%;
-    max-width:700px;
-    background:#1e293b;
-    border-radius:25px;
-    overflow:hidden;
-    position:relative;
-    animation:popup 0.5s;
-}
-
-@keyframes popup{
-
-    from{
-        transform:scale(0.5);
-        opacity:0;
-    }
-
-    to{
-        transform:scale(1);
-        opacity:1;
-    }
-
-}
-
-.popup-content img{
-    width:100%;
-    height:320px;
-    object-fit:cover;
-}
-
-.popup-text{
-    padding:30px;
-}
-
-.popup-text h2{
-    font-size:38px;
-    margin-bottom:20px;
-}
-
-.popup-text p{
-    line-height:1.9;
-    color:#cbd5e1;
-}
-
-.close{
-    position:absolute;
-    top:15px;
-    right:20px;
-    font-size:35px;
-    cursor:pointer;
-    color:white;
-}
-
-@media(max-width:768px){
-
-    .title h1{
-        font-size:40px;
-    }
-
-    .popup-content img{
-        height:220px;
-    }
-
-}
-
-
-nav{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:18px 8%;
-    position:fixed;
-    top:0;
-    z-index:1000;
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(10px);
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:white;
-}
-
-.logo img{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    border:2px solid white;
-}
-
-.logo h1{
-    font-size:32px;
-}
-
-nav ul{
-    display:flex;
-    list-style:none;
-    gap:35px;
-}
-
-nav ul li{
-    position:relative;
-}
-
-nav ul li a{
-    text-decoration:none;
-    color:white;
-    font-size:17px;
-    transition:0.4s;
-}
-
-nav ul li::after{
-    content:"";
-    width:0%;
-    height:3px;
+nav ul li::after {
+    content: "";
+    width: 0%;
+    height: 3px;
     background: skyblue;
-    position:absolute;
-    left:0;
-    bottom:-8px;
-    transition:0.5s;
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    transition: 0.5s;
 }
 
-nav ul li:hover::after{
-    width:100%;
+nav ul li:hover::after {
+    width: 100%;
 }
 
-nav ul li a:hover{
+nav ul li a:hover {
     color: skyblue;
 }
 
-.right-nav{
-    display:flex;
-    align-items:center;
-    gap:20px;
+.right-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.right-nav i{
-    color:white;
-    font-size:20px;
-    cursor:pointer;
+.right-nav i {
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
 }
 
-.contact-btn{
-    padding:12px 28px;
-    border:none;
-    border-radius:30px;
+.contact-btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
     background: skyblue;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.5s;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.5s;
 }
 
-.contact-btn:hover{
-    transform:translateY(-5px);
-    box-shadow:0px 5px 20px aqua;
+.contact-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px aqua;
 }
+
+.contact-btn a {
+    color: whitesmoke;
+    text-decoration: none;
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* ================= EXPLORE SECTION ================= */
+
+.explore {
+    width: 100%;
+    padding: 150px 8% 80px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.title p {
+    color: #cbd5e1;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* ================= DESTINATION CARDS ================= */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.card {
+    min-width: 0;
+    background: #1e293b;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.content {
+    padding: 25px;
+}
+
+.content h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.content p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.card button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    background: #00f2fe;
+    color: black;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* ================= POPUP ================= */
+
+.popup {
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    background: rgba(0,0,0,0.7);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.popup-content {
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    background: #1e293b;
+    border-radius: 25px;
+    overflow-y: auto;
+    position: relative;
+    animation: popup 0.5s;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-content img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.popup-text {
+    padding: 30px;
+}
+
+.popup-text h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.popup-text p {
+    line-height: 1.9;
+    color: #cbd5e1;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 35px;
+    cursor: pointer;
+    color: white;
+    z-index: 2;
+    background: rgba(0,0,0,0.45);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+/* ================= TABLET ================= */
+
+@media screen and (max-width: 1100px) {
+
+    nav {
+        padding: 16px 4%;
+    }
+
+    nav ul {
+        gap: 18px;
+    }
+
+    nav ul li a {
+        font-size: 15px;
+    }
+
+    .logo h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .explore {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* ================= MOBILE NAVIGATION ================= */
+
+@media screen and (max-width: 768px) {
+
+    nav {
+        padding: 12px 5%;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        padding: 10px 0;
+        background: #17243b;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 13px;
+        font-size: 16px;
+    }
+
+    nav ul li::after {
+        display: none;
+    }
+
+    .right-nav {
+        display: none;
+        width: 100%;
+        justify-content: center;
+        padding: 15px 0 5px;
+    }
+
+    nav ul.active + .right-nav {
+        display: flex;
+    }
+
+    .explore {
+        padding: 115px 5% 60px;
+    }
+
+    .title {
+        margin-bottom: 35px;
+    }
+
+    .title h1 {
+        font-size: 40px;
+    }
+
+    .title p {
+        font-size: 16px;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .card img {
+        height: 200px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .content h2 {
+        font-size: 24px;
+    }
+
+    .content p {
+        font-size: 14px;
+    }
+
+    .popup-content img {
+        height: 220px;
+    }
+
+    .popup-text h2 {
+        font-size: 30px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media screen and (max-width: 500px) {
+
+    .explore {
+        padding: 105px 15px 45px;
+    }
+
+    .title {
+        margin-bottom: 30px;
+    }
+
+    .title h1 {
+        font-size: 32px;
+        line-height: 1.3;
+    }
+
+    .title p {
+        font-size: 14px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .content {
+        padding: 22px;
+    }
+
+    .content h2 {
+        font-size: 25px;
+    }
+
+    .content p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .card button {
+        font-size: 15px;
+        padding: 11px 25px;
+    }
+
+    .popup {
+        padding: 12px;
+    }
+
+    .popup-content {
+        width: 100%;
+        border-radius: 18px;
+    }
+
+    .popup-content img {
+        height: 190px;
+    }
+
+    .popup-text {
+        padding: 22px;
+    }
+
+    .popup-text h2 {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .popup-text p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .close {
+        top: 10px;
+        right: 10px;
+        font-size: 28px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* ================= VERY SMALL MOBILE ================= */
+
+@media screen and (max-width: 350px) {
+
+    .logo h1 {
+        font-size: 22px;
+    }
+
+    .title h1 {
+        font-size: 28px;
+    }
+
+    .card img {
+        height: 180px;
+    }
+
+    .content {
+        padding: 17px;
+    }
+
+    .popup-text {
+        padding: 17px;
+    }
+}
+
 </style>
 </head>
+
 <body>
+
 <!-- ================= NAVBAR ================= -->
 
 <nav>
 
-<div class="logo">
-<img src="static/t1.jpg">
-<h1>TravelX</h1>
-</div>
+    <div class="logo">
+        <img src="static/t1.jpg" alt="TravelX Logo">
+        <h1>TravelX</h1>
+    </div>
 
-<ul>
-<li><a href="\static\onlinemyproject.html">Home</a></li>
-<li><a href="#tour">Tours</a></li>
-<li><a href="#package">Packages</a></li>
-<li><a href="#gallery">Gallery</a></li>
-<li><a href="#attractions">Attractions</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+    <button class="menu-toggle" id="menuToggle"
+    aria-label="Open navigation menu"
+    aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
 
-<div class="right-nav">
-<i class="fa-solid fa-magnifying-glass"></i>
-<i class="fa-regular fa-user"></i>
+    <ul id="navMenu">
+        <li><a href="\static\onlinemyproject.html">Home</a></li>
+        <li><a href="#tour">Tours</a></li>
+        <li><a href="#package">Packages</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#attractions">Attractions</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
-<button type="submit" class="contact-btn"><a href="/book" style="text-decoration: none; color: whitesmoke;">Book Now</a></button>
-</div>
+    <div class="right-nav">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-user"></i>
+
+        <button type="button" class="contact-btn">
+            <a href="/book">Book Now</a>
+        </button>
+    </div>
 
 </nav>
+
+<!-- ================= EXPLORE SECTION ================= -->
+
 <section class="explore">
 
     <div class="title">
@@ -317,7 +619,7 @@ nav ul li a:hover{
 
         <div class="card">
 
-            <img src="\static\Maldives.jpg">
+            <img src="\static\Maldives.jpg" alt="Maldives">
 
             <div class="content">
 
@@ -341,7 +643,7 @@ nav ul li a:hover{
 
         <div class="card">
 
-            <img src="\static\Paris.jpg">
+            <img src="\static\Paris.jpg" alt="Paris">
 
             <div class="content">
 
@@ -365,7 +667,7 @@ nav ul li a:hover{
 
         <div class="card">
 
-            <img src="\static\Japan.jpg">
+            <img src="\static\Japan.jpg" alt="Japan">
 
             <div class="content">
 
@@ -384,179 +686,180 @@ nav ul li a:hover{
             </div>
 
         </div>
+
         <!-- INDIA -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop" alt="India">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>India</h2>
+                <h2>India</h2>
 
-        <p>Historic temples and beautiful culture.</p>
+                <p>Historic temples and beautiful culture.</p>
 
-        <button onclick="openPopup(
-            'India',
-            'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop',
-            'India is famous for the Taj Mahal, Kerala backwaters, temples, festivals, mountains, beaches, and traditional foods.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'India',
+                    'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop',
+                    'India is famous for the Taj Mahal, Kerala backwaters, temples, festivals, mountains, beaches, and traditional foods.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- DUBAI -->
+        <!-- DUBAI -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop" alt="Dubai">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Dubai</h2>
+                <h2>Dubai</h2>
 
-        <p>Luxury shopping and modern buildings.</p>
+                <p>Luxury shopping and modern buildings.</p>
 
-        <button onclick="openPopup(
-            'Dubai',
-            'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
-            'Dubai is famous for Burj Khalifa, luxury hotels, desert safari, shopping malls, and beautiful night city views.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Dubai',
+                    'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
+                    'Dubai is famous for Burj Khalifa, luxury hotels, desert safari, shopping malls, and beautiful night city views.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- SWITZERLAND -->
+        <!-- SWITZERLAND -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="Switzerland">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Switzerland</h2>
+                <h2>Switzerland</h2>
 
-        <p>Snow mountains and green valleys.</p>
+                <p>Snow mountains and green valleys.</p>
 
-        <button onclick="openPopup(
-            'Switzerland',
-            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
-            'Switzerland is famous for Alps mountains, skiing, chocolates, lakes, and scenic train journeys.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Switzerland',
+                    'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
+                    'Switzerland is famous for Alps mountains, skiing, chocolates, lakes, and scenic train journeys.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- ITALY -->
+        <!-- ITALY -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop" alt="Italy">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Italy</h2>
+                <h2>Italy</h2>
 
-        <p>Ancient buildings and delicious food.</p>
+                <p>Ancient buildings and delicious food.</p>
 
-        <button onclick="openPopup(
-            'Italy',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Italy is famous for Rome city, pizza, pasta, Venice canals, historic buildings, and beautiful architecture.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Italy',
+                    'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
+                    'Italy is famous for Rome city, pizza, pasta, Venice canals, historic buildings, and beautiful architecture.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- CANADA -->
+        <!-- CANADA -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="\static\Canada.avif">
+            <img src="\static\Canada.avif" alt="Canada">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Canada</h2>
+                <h2>Canada</h2>
 
-        <p>Peaceful lakes and natural beauty.</p>
+                <p>Peaceful lakes and natural beauty.</p>
 
-        <button onclick="openPopup(
-            'Canada',
-            'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
-            'Canada is famous for Niagara Falls, snowy mountains, forests, lakes, and beautiful landscapes.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Canada',
+                    'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
+                    'Canada is famous for Niagara Falls, snowy mountains, forests, lakes, and beautiful landscapes.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- AUSTRALIA -->
+        <!-- AUSTRALIA -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="\static\Australia.avif">
+            <img src="\static\Australia.avif" alt="Australia">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Australia</h2>
+                <h2>Australia</h2>
 
-        <p>Beaches and modern city life.</p>
+                <p>Beaches and modern city life.</p>
 
-        <button onclick="openPopup(
-            'Australia',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Australia is famous for Sydney Opera House, beaches, wildlife, coral reefs, and adventure tourism.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Australia',
+                    'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
+                    'Australia is famous for Sydney Opera House, beaches, wildlife, coral reefs, and adventure tourism.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
-<!-- SINGAPORE -->
+        <!-- SINGAPORE -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop" alt="Singapore">
 
-    <div class="content">
+            <div class="content">
 
-        <h2>Singapore</h2>
+                <h2>Singapore</h2>
 
-        <p>Clean city and futuristic attractions.</p>
+                <p>Clean city and futuristic attractions.</p>
 
-        <button onclick="openPopup(
-            'Singapore',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Singapore is famous for Marina Bay Sands, Gardens by the Bay, shopping streets, and modern technology.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                    'Singapore',
+                    'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
+                    'Singapore is famous for Marina Bay Sands, Gardens by the Bay, shopping streets, and modern technology.'
+                )">
+                    Explore More
+                </button>
 
-    </div>
+            </div>
 
-</div>
+        </div>
 
     </div>
 
 </section>
 
-<!-- POPUP -->
+<!-- ================= POPUP ================= -->
 
 <div class="popup" id="popup">
 
@@ -564,7 +867,7 @@ nav ul li a:hover{
 
         <span class="close" onclick="closePopup()">&times;</span>
 
-        <img id="popup-img">
+        <img id="popup-img" src="" alt="Destination">
 
         <div class="popup-text">
 
@@ -578,25 +881,88 @@ nav ul li a:hover{
 
 </div>
 
+<!-- ================= JAVASCRIPT ================= -->
+
 <script>
 
-function openPopup(title,image,description){
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+
+menuToggle.addEventListener("click", function() {
+
+    navMenu.classList.toggle("active");
+
+    const isOpen = navMenu.classList.contains("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+});
+
+/* CLOSE MOBILE MENU AFTER CLICKING A LINK */
+
+document.querySelectorAll("#navMenu a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navMenu.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    });
+
+});
+
+/* DESTINATION POPUP */
+
+function openPopup(title, image, description) {
 
     document.getElementById("popup").style.display = "flex";
 
-    document.getElementById("popup-title").innerHTML = title;
+    document.getElementById("popup-title").textContent = title;
 
     document.getElementById("popup-img").src = image;
 
-    document.getElementById("popup-description").innerHTML = description;
+    document.getElementById("popup-description").textContent = description;
+
+    document.body.style.overflow = "hidden";
 
 }
 
-function closePopup(){
+function closePopup() {
 
     document.getElementById("popup").style.display = "none";
 
-}crop
+    document.body.style.overflow = "";
+
+}
+
+/* CLOSE POPUP WHEN CLICKING OUTSIDE */
+
+document.getElementById("popup").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closePopup();
+    }
+
+});
+
+/* CLOSE POPUP WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closePopup();
+    }
+
+});
 
 </script>
 
