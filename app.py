@@ -278,7 +278,7 @@ def registor2():
         place = request.form['place']
         start_date = request.form['start_date'] or None
         person_text = request.form.get('person', '').strip()
-person = int(person_text.split()[0])
+        person = int(person_text.split()[0])
         special_request = request.form.get('Special_Request', '')
 
         connection = get_connection()
