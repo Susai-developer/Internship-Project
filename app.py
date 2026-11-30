@@ -197,7 +197,8 @@ def registor1():
         to_place = request.form['ToPlace']
         start_date = request.form['start_date'] or None
         end_date = request.form['End'] or None
-        guest = request.form['guest']
+        guest_text = request.form.get('guest', '').strip()
+        guest = int(guest_text.split()[0])
 
         connection = get_connection()
         cursor = connection.cursor()
