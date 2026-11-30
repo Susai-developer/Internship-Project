@@ -10,130 +10,327 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
 }
 
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+
     background:
     linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
     url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600');
-    background-size:cover;
-    background-position:center;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
-.login-box{
-    width:450px;
-    padding:45px;
-    border-radius:25px;
-    backdrop-filter:blur(15px);
-    background:rgba(255,255,255,0.15);
-    border:1px solid rgba(255,255,255,0.25);
-    box-shadow:0 8px 32px rgba(0,0,0,.25);
+/* ================= LOGIN BOX ================= */
+
+.login-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 45px;
+
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow: 0 8px 32px rgba(0,0,0,.25);
 }
 
-.login-box h1{
-    text-align:center;
-    color:white;
-    font-size:55px;
-    margin-bottom:10px;
+.login-box h1 {
+    text-align: center;
+    color: white;
+    font-size: 55px;
+    margin-bottom: 10px;
 }
 
-.login-box p{
-    text-align:center;
-    color:white;
-    margin-bottom:35px;
-    font-size:18px;
+.login-box p {
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+    font-size: 18px;
 }
 
-.input-box{
-    position:relative;
-    margin-bottom:20px;
+/* ================= INPUT BOX ================= */
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
 }
 
-.input-box i{
-    position:absolute;
-    left:18px;
-    top:50%;
-    transform:translateY(-50%);
-    color:white;
-    font-size:18px;
+.input-box i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
 }
 
-.input-box input{
-    width:100%;
-    padding:16px 16px 16px 50px;
-    border:none;
-    outline:none;
-    border-radius:12px;
-    background:rgba(255,255,255,.18);
-    color:white;
-    font-size:16px;
+.input-box input {
+    width: 100%;
+    height: 55px;
+
+    padding: 16px 16px 16px 50px;
+
+    border: none;
+    outline: none;
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.18);
+    color: white;
+    font-size: 16px;
+
+    transition: .3s;
 }
 
-.input-box input::placeholder{
-    color:white;
+.input-box input::placeholder {
+    color: white;
+    opacity: 1;
 }
 
-.options{
-    display:flex;
-    justify-content:space-between;
-    color:white;
-    margin-bottom:25px;
-    font-size:14px;
+.input-box input:focus {
+    background: rgba(255,255,255,.28);
+    box-shadow: 0 0 0 2px rgba(255,255,255,.4);
 }
 
-.options a{
-    color:white;
-    text-decoration:none;
+/* ================= OPTIONS ================= */
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    color: white;
+    margin-bottom: 25px;
+    font-size: 14px;
 }
 
-.options a:hover{
-    text-decoration:underline;
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
 }
 
-.login-btn{
-    width:100%;
-    padding:16px;
-    border:none;
-    border-radius:50px;
-    background:#ff9800;
-    color:white;
-    font-size:22px;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.4s;
+.options input[type="checkbox"] {
+    accent-color: #ff9800;
+    cursor: pointer;
 }
 
-.login-btn:hover{
-    transform:translateY(-3px);
+.options a {
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.register{
-    text-align:center;
-    margin-top:25px;
-    color:white;
+.options a:hover {
+    text-decoration: underline;
 }
 
-.register a{
-    color:#fff;
-    font-weight:bold;
-    text-decoration:none;
+/* ================= LOGIN BUTTON ================= */
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: #ff9800;
+    color: white;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: .4s;
 }
 
-.register a:hover{
-    text-decoration:underline;
+.login-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255,152,0,.35);
+}
+
+/* ================= REGISTER ================= */
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.register a {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ERROR MESSAGE ================= */
+
+.error-message {
+    color: #ffcccc;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* ================= TABLET ================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        padding: 25px 20px;
+        background-attachment: scroll;
+    }
+
+    .login-box {
+        max-width: 430px;
+        padding: 38px;
+    }
+
+    .login-box h1 {
+        font-size: 48px;
+    }
+
+    .login-box p {
+        font-size: 17px;
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media screen and (max-width: 480px) {
+
+    body {
+        padding: 20px 14px;
+    }
+
+    .login-box {
+        width: 100%;
+        max-width: 400px;
+        padding: 30px 22px;
+        border-radius: 20px;
+    }
+
+    .login-box h1 {
+        font-size: 40px;
+    }
+
+    .login-box p {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+
+    .input-box {
+        margin-bottom: 17px;
+    }
+
+    .input-box input {
+        height: 52px;
+        font-size: 15px;
+        padding-left: 45px;
+    }
+
+    .input-box i {
+        left: 15px;
+        font-size: 17px;
+    }
+
+    .options {
+        font-size: 13px;
+        margin-bottom: 23px;
+    }
+
+    .login-btn {
+        padding: 14px;
+        font-size: 20px;
+    }
+
+    .register {
+        font-size: 14px;
+        margin-top: 22px;
+    }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media screen and (max-width: 360px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .login-box {
+        padding: 25px 17px;
+        border-radius: 17px;
+    }
+
+    .login-box h1 {
+        font-size: 34px;
+    }
+
+    .login-box p {
+        font-size: 14px;
+    }
+
+    .input-box input {
+        height: 49px;
+        font-size: 14px;
+    }
+
+    .options {
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .login-btn {
+        font-size: 18px;
+    }
+
+    .register {
+        font-size: 13px;
+    }
+
 }
 
 </style>
 </head>
+
 <body>
 
 <div class="login-box">
@@ -141,30 +338,36 @@ body{
     <h1>TravelX</h1>
 
     <p>Welcome Back Traveler ✈️</p>
-{% if error %}
-<p style="color:#ffcccc; margin-bottom:15px;">
-    {{ error }}
-</p>
-{% endif %}
+
+    {% if error %}
+    <p class="error-message">
+        {{ error }}
+    </p>
+    {% endif %}
+
     <form action="/login" method="POST">
 
         <div class="input-box">
             <i class="fa-solid fa-envelope"></i>
-            <input type="email" name="useremail" placeholder="Email Address" required>
+            <input type="email" name="useremail"
+            placeholder="Email Address" required>
         </div>
 
         <div class="input-box">
             <i class="fa-solid fa-lock"></i>
-            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="password"
+            placeholder="Password" required>
         </div>
 
         <div class="options">
+
             <label>
                 <input type="checkbox">
                 Remember Me
             </label>
 
             <a href="#">Forgot Password?</a>
+
         </div>
 
         <button type="submit" class="login-btn">
