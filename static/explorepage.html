@@ -4,570 +4,859 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Explore Countries</title>
+<title>TravelX - Explore India</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <style>
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background: whitesmoke;
-    color: black;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
-/* SECTION */
-
-.explore{
-    width:100%;
-    padding:80px 8%;
+body {
+    background: #0f172a;
+    color: white;
+    width: 100%;
+    overflow-x: hidden;
 }
 
-.title{
-    text-align:center;
-    margin-bottom:60px;
+/* ================= NAVBAR ================= */
+
+nav {
+    width: 100%;
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(15,23,42,0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
-.title h1{
-    font-size:55px;
-    margin-bottom:15px;
-    
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
 }
 
-.title p{
-    color: skyblue;
-    font-size:18px;
-    
+.logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
 }
 
-/* CARDS */
-
-.container{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:35px;
+.logo h1 {
+    font-size: 30px;
 }
 
-.card{
-    background: black;
-    border-radius:25px;
-    overflow:hidden;
-    transition:0.5s;
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
 }
 
-.card:hover{
-    transform:translateY(-10px);
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s;
 }
 
-.card img{
-    width:100%;
-    height:240px;
-    object-fit:cover;
-}
-
-.content{
-    padding:25px;
-}
-
-.content h2{
-    font-size:30px;
-    margin-bottom:15px;
-}
-
-.content p{
-    color:#cbd5e1;
-    line-height:1.8;
-    margin-bottom:20px;
-}
-
-button{
-    padding:12px 28px;
-    border:none;
-    border-radius:40px;
-    background:#00f2fe;
-    color:black;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.4s;
-}
-
-button:hover{
-    transform:scale(1.1);
-}
-
-/* POPUP */
-
-.popup{
-    width:100%;
-    height:100vh;
-    background:rgba(0,0,0,0.7);
-    position:fixed;
-    top:0;
-    left:0;
-    display:none;
-    justify-content:center;
-    align-items:center;
-    z-index:1000;
-}
-
-.popup-content{
-    width:90%;
-    max-width:700px;
-    background:#1e293b;
-    border-radius:25px;
-    overflow:hidden;
-    position:relative;
-    animation:popup 0.5s;
-}
-
-@keyframes popup{
-
-    from{
-        transform:scale(0.5);
-        opacity:0;
-    }
-
-    to{
-        transform:scale(1);
-        opacity:1;
-    }
-
-}
-
-.popup-content img{
-    width:100%;
-    height:320px;
-    object-fit:cover;
-}
-
-.popup-text{
-    padding:30px;
-}
-
-.popup-text h2{
-    font-size:38px;
-    margin-bottom:20px;
-}
-
-.popup-text p{
-    line-height:1.9;
-    color:#cbd5e1;
-}
-
-.close{
-    position:absolute;
-    top:15px;
-    right:20px;
-    font-size:35px;
-    cursor:pointer;
-    color:white;
-}
-
-@media(max-width:768px){
-
-    .title h1{
-        font-size:40px;
-    }
-
-    .popup-content img{
-        height:220px;
-    }
-
-}
-
-
-nav{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:18px 8%;
-    position:fixed;
-    top:0;
-    z-index:1000;
-    background:rgba(255,255,255,0.1);
-    backdrop-filter:blur(10px);
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    color:black;
-}
-
-.logo img{
-    width:55px;
-    height:55px;
-    border-radius:50%;
-    border:2px solid white;
-}
-
-.logo h1{
-    font-size:32px;
-}
-
-nav ul{
-    display:flex;
-    list-style:none;
-    gap:35px;
-}
-
-nav ul li{
-    position:relative;
-}
-
-nav ul li a{
-    text-decoration:none;
-    color: black;
-    font-size:17px;
-    transition:0.4s;
-}
-
-nav ul li::after{
-    content:"";
-    width:0%;
-    height:3px;
-    background: skyblue;
-    position:absolute;
-    left:0;
-    bottom:-8px;
-    transition:0.5s;
-}
-
-nav ul li:hover::after{
-    width:100%;
-}
-
-nav ul li a:hover{
+nav ul li a:hover {
     color: skyblue;
 }
 
-.right-nav{
-    display:flex;
-    align-items:center;
-    gap:20px;
+.right-nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
-.right-nav i{
-    color:white;
-    font-size:20px;
-    cursor:pointer;
+.right-nav i {
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
 }
 
-.contact-btn{
-    padding:12px 28px;
-    border:none;
-    border-radius:30px;
+.contact-btn {
+    padding: 11px 25px;
+    border: none;
+    border-radius: 30px;
     background: skyblue;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.5s;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.contact-btn:hover{
-    transform:translateY(-5px);
-    box-shadow:0px 5px 20px aqua;
+.contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px aqua;
+}
+
+.contact-btn a {
+    color: white;
+    text-decoration: none;
+}
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+/* ================= EXPLORE SECTION ================= */
+
+.explore {
+    width: 100%;
+    padding: 140px 8% 80px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.title h1 {
+    font-size: 50px;
+    margin-bottom: 12px;
+}
+
+.title p {
+    color: #cbd5e1;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* ================= DESTINATION CARDS ================= */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.card {
+    min-width: 0;
+    background: #1e293b;
+    border-radius: 22px;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.content {
+    padding: 23px;
+}
+
+.content h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.content p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.card button {
+    padding: 11px 25px;
+    border: none;
+    border-radius: 40px;
+    background: #00f2fe;
+    color: black;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* ================= ABOUT SECTION ================= */
+
+.about {
+    padding: 65px 8%;
+    text-align: center;
+    background: #17243b;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* ================= CONTACT SECTION ================= */
+
+.contact {
+    padding: 35px 15px;
+    text-align: center;
+    background: #0f172a;
+}
+
+.contact h2 {
+    margin-bottom: 10px;
+}
+
+.contact p {
+    color: #cbd5e1;
+}
+
+/* ================= POPUP ================= */
+
+.popup {
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    background: #1e293b;
+    border-radius: 22px;
+    overflow-y: auto;
+    position: relative;
+    animation: popup 0.35s ease;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.popup-content img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.popup-text {
+    padding: 28px;
+}
+
+.popup-text h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.popup-text p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.popup-book {
+    display: inline-block;
+    padding: 11px 25px;
+    border-radius: 30px;
+    background: #00f2fe;
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+    z-index: 2;
+    background: rgba(0,0,0,0.6);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width: 1100px) {
+
+    nav {
+        padding: 15px 4%;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav ul li a {
+        font-size: 14px;
+    }
+
+    .logo h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .explore {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* ================= MOBILE NAVBAR ================= */
+
+@media(max-width: 768px) {
+
+    nav {
+        min-height: 72px;
+        padding: 10px 5%;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* Mobile dropdown menu */
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #17243b;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 0;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 14px 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    nav ul li a:hover {
+        background: rgba(255,255,255,0.1);
+    }
+
+    .right-nav {
+        display: none;
+        width: 100%;
+        justify-content: center;
+        padding: 15px 0;
+        background: #17243b;
+    }
+
+    .right-nav.active {
+        display: flex;
+    }
+
+    .explore {
+        padding: 110px 5% 55px;
+    }
+
+    .title h1 {
+        font-size: 40px;
+    }
+
+    .title p {
+        font-size: 15px;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width: 500px) {
+
+    .explore {
+        padding: 105px 15px 45px;
+    }
+
+    .title {
+        margin-bottom: 30px;
+    }
+
+    .title h1 {
+        font-size: 32px;
+    }
+
+    .title p {
+        font-size: 14px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .content h2 {
+        font-size: 24px;
+    }
+
+    .popup {
+        padding: 12px;
+    }
+
+    .popup-content {
+        border-radius: 17px;
+    }
+
+    .popup-content img {
+        height: 190px;
+    }
+
+    .popup-text {
+        padding: 20px;
+    }
+
+    .popup-text h2 {
+        font-size: 25px;
+    }
+
+    .popup-text p {
+        font-size: 14px;
+    }
+
+    .about {
+        padding: 45px 20px;
+    }
+
+    .about h2 {
+        font-size: 28px;
+    }
 }
 
 </style>
 </head>
+
 <body>
 
 <!-- ================= NAVBAR ================= -->
 
 <nav>
 
-<div class="logo">
-<img src="\static\t1.jpg">
-<h1>TravelX</h1>
-</div>
+    <div class="logo">
+        <img src="static/t1.jpg" alt="TravelX Logo">
+        <h1>TravelX</h1>
+    </div>
 
-<ul>
-<li><a href="\index">Home</a></li>
-<li><a href="#tour">Tours</a></li>
-<li><a href="#package">Packages</a></li>
-<li><a href="#gallery">Gallery</a></li>
-<li><a href="#attractions">Attractions</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
+    <button class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="navMenu">
 
-<div class="right-nav">
-<i class="fa-solid fa-magnifying-glass"></i>
-<i class="fa-regular fa-user"></i>
+        <i class="fa-solid fa-bars"></i>
 
-<button type="submit" class="contact-btn"><a href="/book" style="text-decoration: none; color: whitesmoke;">Book Now</a></button>
-</div>
+    </button>
+
+    <ul id="navMenu">
+
+        <li><a href="/index">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+    <div class="right-nav" id="rightNav">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-user"></i>
+
+        <button type="button" class="contact-btn">
+            <a href="/book">Book Now</a>
+        </button>
+
+    </div>
 
 </nav>
-<section class="explore">
+
+<!-- ================= DESTINATIONS ================= -->
+
+<section class="explore" id="destinations">
+
     <div class="title">
-        <h1>Explore Countries</h1>
-        <p>Discover beautiful destinations around the world</p>
+
+        <h1>Explore India 🇮🇳</h1>
+
+        <p>
+            Discover the beautiful destinations, culture,
+            nature and traditions of Incredible India.
+        </p>
+
     </div>
 
     <div class="container">
 
-        <!-- MALDIVES -->
+        <!-- KERALA -->
 
         <div class="card">
 
-            <img src="\static\Maldives.jpg">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=1200&auto=format&fit=crop"
+            alt="Kerala">
 
             <div class="content">
 
-                <h2 style="color: white;">Maldives</h2>
+                <h2>Kerala</h2>
 
-                <p>Luxury beaches and crystal clear water.</p>
+                <p>Beautiful backwaters, green landscapes and peaceful houseboat journeys.</p>
 
                 <button onclick="openPopup(
-                    'Maldives',
-                    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop',
-                    'Maldives is famous for water villas, scuba diving, luxury resorts, and peaceful islands. Best time to visit is November to April.'
-                )">
-                    Explore More
-                </button>
+                'Kerala',
+                'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?q=80&w=1200&auto=format&fit=crop',
+                'Kerala is famous for its beautiful backwaters, Munnar hills, houseboats, beaches, waterfalls and traditional culture.'
+                )">Explore More</button>
 
             </div>
-
         </div>
 
-        <!-- PARIS -->
+        <!-- GOA -->
 
         <div class="card">
 
-            <img src="\static\Paris.jpg">
+            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop"
+            alt="Goa">
 
             <div class="content">
 
-                <h2 style="color: white;">Paris</h2>
+                <h2>Goa</h2>
 
-                <p>Romantic city with beautiful landmarks.</p>
+                <p>Golden beaches, beautiful sunsets and exciting coastal experiences.</p>
 
                 <button onclick="openPopup(
-                    'Paris',
-                    'https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1200&auto=format&fit=crop',
-                    'Paris is famous for the Eiffel Tower, museums, fashion streets, cafes, and beautiful night views.'
-                )">
-                    Explore More
-                </button>
+                'Goa',
+                'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop',
+                'Goa is famous for its beaches, Portuguese architecture, churches, seafood, waterfalls and beautiful coastal views.'
+                )">Explore More</button>
 
             </div>
-
         </div>
 
-        <!-- JAPAN -->
+        <!-- JAIPUR -->
 
         <div class="card">
 
-            <img src="\static\Japan.jpg">
+            <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?q=80&w=1200&auto=format&fit=crop"
+            alt="Jaipur">
 
             <div class="content">
 
-                <h2 style="color: white;">Japan</h2>
+                <h2>Jaipur</h2>
 
-                <p>Anime culture and cherry blossoms.</p>
+                <p>Royal palaces, colourful markets and beautiful historical architecture.</p>
 
                 <button onclick="openPopup(
-                    'Japan',
-                    'https://images.unsplash.com/photo-1492571350019-22de08371fd3?q=80&w=1200&auto=format&fit=crop',
-                    'Japan is famous for Tokyo city, anime culture, temples, sushi, bullet trains, and Sakura flowers.'
-                )">
-                    Explore More
-                </button>
+                'Jaipur',
+                'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?q=80&w=1200&auto=format&fit=crop',
+                'Jaipur is known as the Pink City. Visit Hawa Mahal, Amber Fort, City Palace and traditional markets.'
+                )">Explore More</button>
 
             </div>
-
         </div>
-        <!-- INDIA -->
 
-<div class="card">
+        <!-- MANALI -->
 
-    <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop">
+        <div class="card">
 
-    <div class="content">
+            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop"
+            alt="Manali">
 
-        <h2 style="color: white;">India</h2>
+            <div class="content">
 
-        <p>Historic temples and beautiful culture.</p>
+                <h2>Manali</h2>
 
-        <button onclick="openPopup(
-            'India',
-            'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop',
-            'India is famous for the Taj Mahal, Kerala backwaters, temples, festivals, mountains, beaches, and traditional foods.'
-        )">
-            Explore More
-        </button>
+                <p>Snow-covered mountains, valleys and beautiful Himalayan scenery.</p>
 
-    </div>
+                <button onclick="openPopup(
+                'Manali',
+                'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop',
+                'Manali is famous for its mountain views, Solang Valley, Rohtang Pass, adventure activities and beautiful landscapes.'
+                )">Explore More</button>
 
-</div>
+            </div>
+        </div>
 
-<!-- DUBAI -->
+        <!-- OOTY -->
 
-<div class="card">
+        <div class="card">
 
-    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
+            <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1200&auto=format&fit=crop"
+            alt="Ooty">
 
-    <div class="content">
+            <div class="content">
 
-        <h2 style="color: white;">Dubai</h2>
+                <h2>Ooty</h2>
 
-        <p>Luxury shopping and modern buildings.</p>
+                <p>Peaceful hill stations, tea gardens and cool mountain weather.</p>
 
-        <button onclick="openPopup(
-            'Dubai',
-            'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
-            'Dubai is famous for Burj Khalifa, luxury hotels, desert safari, shopping malls, and beautiful night city views.'
-        )">
-            Explore More
-        </button>
+                <button onclick="openPopup(
+                'Ooty',
+                'https://images.unsplash.com/photo-1593693411515-c20261bcad6e?q=80&w=1200&auto=format&fit=crop',
+                'Ooty is famous for its tea gardens, Nilgiri Mountain Railway, Ooty Lake, botanical gardens and scenic hills.'
+                )">Explore More</button>
 
-    </div>
+            </div>
+        </div>
 
-</div>
+        <!-- MUNNAR -->
 
-<!-- SWITZERLAND -->
+        <div class="card">
 
-<div class="card">
+            <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop"
+            alt="Munnar">
 
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+            <div class="content">
 
-    <div class="content">
+                <h2>Munnar</h2>
 
-        <h2 style="color: white;">Switzerland</h2>
+                <p>Green tea plantations, misty mountains and peaceful nature.</p>
 
-        <p>Snow mountains and green valleys.</p>
+                <button onclick="openPopup(
+                'Munnar',
+                'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop',
+                'Munnar is famous for its tea plantations, hills, waterfalls, Eravikulam National Park and beautiful viewpoints.'
+                )">Explore More</button>
 
-        <button onclick="openPopup(
-            'Switzerland',
-            'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
-            'Switzerland is famous for Alps mountains, skiing, chocolates, lakes, and scenic train journeys.'
-        )">
-            Explore More
-        </button>
+            </div>
+        </div>
 
-    </div>
+        <!-- AGRA -->
 
-</div>
+        <div class="card">
 
-<!-- ITALY -->
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1200&auto=format&fit=crop"
+            alt="Agra">
 
-<div class="card">
+            <div class="content">
 
-    <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop">
+                <h2>Agra</h2>
 
-    <div class="content">
+                <p>Historic monuments and the world-famous Taj Mahal.</p>
 
-        <h2 style="color: white;">Italy</h2>
+                <button onclick="openPopup(
+                'Agra',
+                'https://images.unsplash.com/photo-1564507592333-c60657eea523?q=80&w=1200&auto=format&fit=crop',
+                'Agra is famous for the Taj Mahal, Agra Fort and its beautiful Mughal architecture.'
+                )">Explore More</button>
 
-        <p>Ancient buildings and delicious food.</p>
+            </div>
+        </div>
 
-        <button onclick="openPopup(
-            'Italy',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Italy is famous for Rome city, pizza, pasta, Venice canals, historic buildings, and beautiful architecture.'
-        )">
-            Explore More
-        </button>
+        <!-- VARANASI -->
 
-    </div>
+        <div class="card">
 
-</div>
+            <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop"
+            alt="Varanasi">
 
-<!-- CANADA -->
+            <div class="content">
 
-<div class="card">
+                <h2>Varanasi</h2>
 
-    <img src="\static\Canada.avif">
+                <p>Ancient temples, spiritual traditions and beautiful Ganga ghats.</p>
 
-    <div class="content">
+                <button onclick="openPopup(
+                'Varanasi',
+                'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop',
+                'Varanasi is one of the oldest living cities in the world. It is famous for the River Ganga, temples and evening Ganga Aarti.'
+                )">Explore More</button>
 
-        <h2 style="color: white;">Canada</h2>
+            </div>
+        </div>
 
-        <p>Peaceful lakes and natural beauty.</p>
+        <!-- MYSORE -->
 
-        <button onclick="openPopup(
-            'Canada',
-            'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop',
-            'Canada is famous for Niagara Falls, snowy mountains, forests, lakes, and beautiful landscapes.'
-        )">
-            Explore More
-        </button>
+        <div class="card">
 
-    </div>
+            <img src="https://images.unsplash.com/photo-1600100397608-f0104b8f6e9a?q=80&w=1200&auto=format&fit=crop"
+            alt="Mysore">
 
-</div>
+            <div class="content">
 
-<!-- AUSTRALIA -->
+                <h2>Mysore</h2>
 
-<div class="card">
+                <p>Royal palaces, colourful festivals and beautiful gardens.</p>
 
-    <img src="\static\Australia.avif">
+                <button onclick="openPopup(
+                'Mysore',
+                'https://images.unsplash.com/photo-1600100397608-f0104b8f6e9a?q=80&w=1200&auto=format&fit=crop',
+                'Mysore is famous for Mysore Palace, Chamundi Hills, Brindavan Gardens and the Dasara festival.'
+                )">Explore More</button>
 
-    <div class="content">
+            </div>
+        </div>
 
-        <h2>Australia</h2>
+        <!-- DARJEELING -->
 
-        <p>Beaches and modern city life.</p>
+        <div class="card">
 
-        <button onclick="openPopup(
-            'Australia',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Australia is famous for Sydney Opera House, beaches, wildlife, coral reefs, and adventure tourism.'
-        )">
-            Explore More
-        </button>
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop"
+            alt="Darjeeling">
 
-    </div>
+            <div class="content">
 
-</div>
+                <h2>Darjeeling</h2>
 
-<!-- SINGAPORE -->
+                <p>Beautiful tea gardens, mountain views and scenic train journeys.</p>
 
-<div class="card">
+                <button onclick="openPopup(
+                'Darjeeling',
+                'https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop',
+                'Darjeeling is famous for its tea gardens, Himalayan views, Tiger Hill and the Darjeeling Himalayan Railway.'
+                )">Explore More</button>
 
-    <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?q=80&w=1200&auto=format&fit=crop">
-
-    <div class="content">
-
-        <h2 style="color: white;">Singapore</h2>
-
-        <p>Clean city and futuristic attractions.</p>
-
-        <button onclick="openPopup(
-            'Singapore',
-            'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop',
-            'Singapore is famous for Marina Bay Sands, Gardens by the Bay, shopping streets, and modern technology.'
-        )">
-            Explore More
-        </button>
-
-    </div>
-
-</div>
+            </div>
+        </div>
 
     </div>
 
 </section>
 
-<!-- POPUP -->
+<!-- ================= ABOUT ================= -->
+
+<section class="about" id="about">
+
+    <h2>Discover Incredible India</h2>
+
+    <p>
+        TravelX helps you discover the beauty of India.
+        Explore beautiful beaches, mountains, historical places,
+        temples and cultural destinations. Make unforgettable
+        memories with your next journey.
+    </p>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <h2>Contact TravelX</h2>
+
+    <p>Email: travelx@gmail.com</p>
+
+    <p>Phone: +91 9965430592</p>
+
+    <p>Location: Trichy, India</p>
+
+</section>
+
+<!-- ================= POPUP ================= -->
 
 <div class="popup" id="popup">
 
     <div class="popup-content">
 
-        <span class="close" onclick="closePopup()">&times;</span>
+        <button class="close" type="button"
+        onclick="closePopup()" aria-label="Close popup">
+            &times;
+        </button>
 
-        <img id="popup-img">
+        <img id="popup-img" src="" alt="Destination">
 
         <div class="popup-text">
 
@@ -575,31 +864,137 @@ nav ul li a:hover{
 
             <p id="popup-description"></p>
 
+            <a href="/book" class="popup-book">Book Now</a>
+
         </div>
 
     </div>
 
 </div>
 
+<!-- ================= JAVASCRIPT ================= -->
+
 <script>
 
-function openPopup(title,image,description){
+/* ================= MOBILE NAVBAR ================= */
 
-    document.getElementById("popup").style.display = "flex";
+const menuToggle = document.getElementById("menuToggle");
+const navMenu = document.getElementById("navMenu");
+const rightNav = document.getElementById("rightNav");
 
-    document.getElementById("popup-title").innerHTML = title;
+function openMenu() {
 
-    document.getElementById("popup-img").src = image;
+    navMenu.classList.add("active");
+    rightNav.classList.add("active");
 
-    document.getElementById("popup-description").innerHTML = description;
+    menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
 
 }
 
-function closePopup(){
+function closeMenu() {
 
-    document.getElementById("popup").style.display = "none";
+    navMenu.classList.remove("active");
+    rightNav.classList.remove("active");
 
-}crop
+    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+}
+
+menuToggle.addEventListener("click", function() {
+
+    if (navMenu.classList.contains("active")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+
+});
+
+/* CLOSE MENU AFTER CLICKING A LINK */
+
+document.querySelectorAll("#navMenu a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+        closeMenu();
+    });
+
+});
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", function(event) {
+
+    if (
+        !event.target.closest("nav") &&
+        navMenu.classList.contains("active")
+    ) {
+        closeMenu();
+    }
+
+});
+
+/* CLOSE MENU WITH ESCAPE KEY */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeMenu();
+        closePopup();
+    }
+
+});
+
+/* RESET MENU WHEN SWITCHING TO LAPTOP WIDTH */
+
+window.addEventListener("resize", function() {
+
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+
+});
+
+/* ================= DESTINATION POPUP ================= */
+
+function openPopup(title, image, description) {
+
+    const popup = document.getElementById("popup");
+
+    document.getElementById("popup-title").textContent = title;
+
+    document.getElementById("popup-img").src = image;
+
+    document.getElementById("popup-description").textContent = description;
+
+    popup.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+function closePopup() {
+
+    document.getElementById("popup").classList.remove("show");
+
+    document.body.style.overflow = "";
+
+}
+
+/* CLOSE POPUP BY CLICKING OUTSIDE */
+
+document.getElementById("popup").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closePopup();
+    }
+
+});
 
 </script>
 
