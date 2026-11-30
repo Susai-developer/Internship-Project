@@ -18,16 +18,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <nav>
 
 <div class="logo">
-<img src="static/t1.jpg">
+<img src="static/t1.jpg" alt="TravelX logo">
 <h1>TravelX</h1>
 </div>
 
-<ul>
+<ul id="nav-links">
 <li><a href="#home">Home</a></li>
 <li><a href="#tour">Tours</a></li>
 <li><a href="#package">Packages</a></li>
 <li><a href="#gallery">Gallery</a></li>
-<li><a href="#attractions">Attractions</a></li>  
+<li><a href="#attractions">Attractions</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 
@@ -38,6 +38,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 <button type="submit" class="contact-btn"><a href="/book" style="text-decoration: none; color: whitesmoke;">Book Now</a></button>
 </div>
 
+<button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+<i class="fa-solid fa-bars"></i>
+</button>
+
 </nav>
 
 <!-- ================= HERO ================= -->
@@ -46,18 +50,18 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 <div class="content">
 
-<h3 id="home">DISCOVER THE WORLD</h3>
+<h3 id="home">DISCOVER INCREDIBLE INDIA</h3>
 
 <h1>Travel To The <span>Beautiful</span> Destinations</h1>
 
 <p>
 Travel gives unforgettable memories, adventure, relaxation and happiness. 
-Explore amazing places around the world with us.
+Explore amazing places across India with us.
 </p>
 
 <div class="hero-btns">
-<button class="btn btn1"><a href="\static\explorepage.html" style="text-decoration: none; color: white;">Explore More</a></button>
-<button class="btn btn2"><a href="static\travel.mp4" style="color: white; text-decoration: none;">Watch Video</a></button>
+<button class="btn btn1"><a href="/static/explorepage.html" style="text-decoration: none; color: white;">Explore More</a></button>
+<button class="btn btn2"><a href="/static/travel.mp4" style="color: white; text-decoration: none;">Watch Video</a></button>
 </div>
 
 </div>
@@ -69,7 +73,7 @@ Explore amazing places around the world with us.
 <section class="search-section">
 
 <div class="search-box">
-<form action="/registor1 " method="POST">
+<form action="/registor1" method="POST">
 <label>Destination</label>
 <input type="text" name="FromPlace" id="" placeholder="From the place" required>
 <input type="text" name="ToPlace" id="" placeholder="To the place" required>
@@ -100,87 +104,123 @@ Explore amazing places around the world with us.
 
 <div class="section-title">
 <h1 id="tour">Popular Destinations</h1>
-<p>Explore the most beautiful tourist places around the world</p>
+<p>Explore the most beautiful tourist places across India</p>
 </div>
 
 <section class="places">
 
 <div class="card">
-
 <div class="card-image">
-<img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop">
+<img src="static/ooty.jpg" alt="Ooty">
 </div>
-
 <div class="card-content">
-
 <div class="top-card">
-<h2>Paris</h2>
+<h2>Ooty</h2>
 <div class="rating">4.8 ★</div>
 </div>
-
 <p>
-Enjoy the city of lights, romantic atmosphere and beautiful tourist attractions.
+Misty tea gardens, the Nilgiri toy train and cool hill-station weather.
 </p>
-
 <div class="bottom-card">
-<div class="price">$1200</div>
+<div class="price">₹12,000</div>
 <button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
 </div>
-
 </div>
-
 </div>
 
 <div class="card">
-
 <div class="card-image">
-<img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?q=80&w=1200&auto=format&fit=crop">
+<img src="static/goa.jpg" alt="Goa">
 </div>
-
 <div class="card-content">
-
 <div class="top-card">
-<h2>Maldives</h2>
-<div class="rating">4.9 ★</div>
-</div>
-
-<p>
-Crystal clear beaches, luxury resorts and relaxing vacation experience.
-</p>
-
-<div class="bottom-card">
-<div class="price">$1500</div>
-<button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="card-image">
-<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1200&auto=format&fit=crop">
-</div>
-
-<div class="card-content">
-
-<div class="top-card">
-<h2>Dubai</h2>
+<h2>Goa</h2>
 <div class="rating">4.7 ★</div>
 </div>
-
 <p>
-Modern architecture, luxury shopping and exciting desert safari adventures.
+Golden beaches, lively nightlife, Portuguese heritage and fresh seafood.
 </p>
-
 <div class="bottom-card">
-<div class="price">$1800</div>
+<div class="price">₹15,000</div>
 <button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
 </div>
-
+</div>
 </div>
 
+<div class="card">
+<div class="card-image">
+<img src="static/kerala.jpg" alt="Kerala">
+</div>
+<div class="card-content">
+<div class="top-card">
+<h2>Kerala</h2>
+<div class="rating">4.9 ★</div>
+</div>
+<p>
+Peaceful backwater houseboats, lush greenery and Ayurvedic retreats.
+</p>
+<div class="bottom-card">
+<div class="price">₹18,000</div>
+<button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-image">
+<img src="static/manali.jpg" alt="Manali">
+</div>
+<div class="card-content">
+<div class="top-card">
+<h2>Manali</h2>
+<div class="rating">4.8 ★</div>
+</div>
+<p>
+Snow-capped Himalayan views, adventure sports and cosy mountain stays.
+</p>
+<div class="bottom-card">
+<div class="price">₹16,000</div>
+<button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-image">
+<img src="static/jaipur.jpg" alt="Jaipur">
+</div>
+<div class="card-content">
+<div class="top-card">
+<h2>Jaipur</h2>
+<div class="rating">4.7 ★</div>
+</div>
+<p>
+The Pink City of royal palaces, grand forts and colourful bazaars.
+</p>
+<div class="bottom-card">
+<div class="price">₹14,000</div>
+<button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-image">
+<img src="static/munnar.jpg" alt="Munnar">
+</div>
+<div class="card-content">
+<div class="top-card">
+<h2>Munnar</h2>
+<div class="rating">4.8 ★</div>
+</div>
+<p>
+Rolling tea estates, waterfalls and calm misty valleys in the Western Ghats.
+</p>
+<div class="bottom-card">
+<div class="price">₹13,000</div>
+<button class="book-btn"><a href="book" style="text-decoration: none; color: white;">Book Now</a></button>
+</div>
+</div>
 </div>
 
 </section>
@@ -191,7 +231,7 @@ Modern architecture, luxury shopping and exciting desert safari adventures.
 
 <div class="section-title">
 <h1 id="package">Our Services</h1>
-<p>We provide the best travel experience for customers</p>
+<p>We provide the best travel experience across India</p>
 </div>
 
 <div class="service-container">
@@ -199,25 +239,25 @@ Modern architecture, luxury shopping and exciting desert safari adventures.
 <div class="service">
 <i class="fa-solid fa-plane"></i>
 <h2>Flight Booking</h2>
-<p>Easy international and domestic flight booking services.</p>
+<p>Easy domestic flight booking to every major Indian city.</p>
 </div>
 
 <div class="service">
 <i class="fa-solid fa-hotel"></i>
 <h2>Hotel Booking</h2>
-<p>Book luxury hotels and resorts with affordable prices.</p>
+<p>Book comfortable hotels and resorts across India at affordable prices.</p>
 </div>
 
 <div class="service">
 <i class="fa-solid fa-map-location-dot"></i>
 <h2>Tour Guide</h2>
-<p>Professional guides for safe and enjoyable travel experience.</p>
+<p>Local guides for safe and enjoyable travel experiences.</p>
 </div>
 
 <div class="service">
-<i class="fa-solid fa-passport"></i>
-<h2>Visa Support</h2>
-<p>Fast visa processing and travel documentation support.</p>
+<i class="fa-solid fa-train"></i>
+<h2>Train &amp; Bus Booking</h2>
+<p>Hassle-free train and bus tickets with travel planning support.</p>
 </div>
 
 </div>
@@ -235,17 +275,18 @@ Modern architecture, luxury shopping and exciting desert safari adventures.
 
 <div class="gallery-box">
 
-<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" alt="Gallery 1">
 
-<img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1200&auto=format&fit=crop" alt="Gallery 2">
 
-<img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=1200&auto=format&fit=crop" alt="Gallery 3">
 
-<img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1200&auto=format&fit=crop" alt="Gallery 4">
 
 </div>
 
 </section>
+
 <div class="attractions">
     <center>
     <h1 id="attractions" style="font-family: 'Poppins',sans-serif; font-size:50px;
@@ -256,13 +297,14 @@ Modern architecture, luxury shopping and exciting desert safari adventures.
     </center>
     <img src="static/attraction1.webp" alt="" width="500px" style="position: relative; bottom: -120px; left: 65px; border-radius: 20px; box-shadow: 0 0 15px black;">
 </div>
-<div class="attractions">
+<div class="attractions attractions-grid">
     <img src="static/attraction2.webp" alt="" width="400px" height="400px" style="position: relative; left: 580px; bottom: 170px; border-radius: 20px; box-shadow: 0 0 15px black;">
     <img src="static/attraction4.webp" alt="" width="300px" height="350px" style="position: relative; right: 300px; bottom: -90px; border-radius: 20px; box-shadow: 0 0 15px black;">
     <img src="static/attraction3.webp" alt="" width="300px" style="position: relative; left: 285px; bottom: 178px; border-radius: 20px; box-shadow: 0 0 15px black;">
     <img src="static/attraction6.webp" alt="" width="400px" height="250px" style="position: relative; left: 450px; bottom: 170px; box-shadow: 0 0 15px black; border-radius: 20px;">
     <img src="static/attraction7.webp" alt="" width="450px" style="position: relative; left: 470px; bottom: 165px; border-radius: 20px; box-shadow: 0 0 15px black;">
 </div>
+
 <!-- ================= FOOTER ================= -->
 
 <footer>
@@ -273,7 +315,7 @@ Modern architecture, luxury shopping and exciting desert safari adventures.
 <h2>TravelX</h2>
 
 <p>
-Travel with comfort and explore the most beautiful destinations around the world.
+Travel with comfort and explore the most beautiful destinations across India.
 </p>
 
 <div class="social-icons">
@@ -303,7 +345,7 @@ Travel with comfort and explore the most beautiful destinations around the world
 <ul>
 <li><a href="#">Help Center</a></li>
 <li><a href="#">Privacy Policy</a></li>
-<li><a href="#">Terms & Conditions</a></li>
+<li><a href="#">Terms &amp; Conditions</a></li>
 <li><a href="#">FAQs</a></li>
 </ul>
 
@@ -325,15 +367,47 @@ Travel with comfort and explore the most beautiful destinations around the world
 </div>
 
 </footer>
+
 <script>
 
+// Existing hero parallax
 document.addEventListener("mousemove",(e)=>{
-
 document.querySelector(".hero").style.backgroundPosition =
 e.clientX / 50 + "px " +
 e.clientY / 50 + "px";
-
 });
+
+// Mobile hamburger menu
+(function () {
+  var toggle = document.getElementById("menu-toggle");
+  var links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
+
+  function setMenu(open) {
+    links.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.innerHTML = open
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  }
+
+  toggle.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setMenu(!links.classList.contains("open"));
+  });
+
+  links.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function () { setMenu(false); });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!links.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 1100) setMenu(false);
+  });
+})();
 
 </script>
 </body>
